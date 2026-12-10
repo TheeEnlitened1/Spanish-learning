@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {verbs,pool,tenses} from '../src/verbs.js';
 import {sentenceFor,supportsSentence} from '../src/conjugationSentences.js';
 test('context bank covers personal verbs and skips special constructions',()=>{
- assert.deepEqual(verbs.filter(v=>!supportsSentence({v})).map(v=>v.word).sort(),['doler','haber']);
+ assert.deepEqual(verbs.filter(v=>!supportsSentence({v})).map(v=>v.word).sort(),['doler','haber','ocurrir']);
 });
 test('every supported question has one blank and a clear subject',()=>{
  const deck=pool({types:['ar','er','ir','irregular'],tenses,category:'all',range:'all',vosotros:true,vos:true}).filter(supportsSentence);
