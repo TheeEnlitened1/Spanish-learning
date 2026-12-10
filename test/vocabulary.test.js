@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {vocabulary,shuffle,makeCards,isMatch} from '../src/vocabulary.js';
+test('all 44 original verbs, split by level',()=>{assert.equal(vocabulary.length,44);assert.equal(vocabulary.filter(w=>w.level==='beginner').length,22);assert.equal(vocabulary.filter(w=>w.level==='intermediate').length,22);assert.equal(new Set(vocabulary.map(w=>w.word)).size,44);assert.ok(vocabulary.every(w=>w.es&&w.en))});
+test('shuffle preserves entries and original',()=>{const a=[1,2,3];assert.deepEqual(shuffle(a,()=>0).sort(),a);assert.deepEqual(a,[1,2,3])});
+test('twenty unique cards with ten pairs in both modes',()=>{for(const mode of ['es','en']){const cards=makeCards(vocabulary.slice(0,10),mode);assert.equal(cards.length,20);assert.equal(new Set(cards.map(c=>c.id)).size,20);for(const c of cards){assert.equal(cards.filter(d=>isMatch(c,d)).length,1);assert.equal(isMatch(c,c),false);assert.ok(c.text)}}});
