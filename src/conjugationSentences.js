@@ -11,6 +11,6 @@ export function supportsSentence(q) {
 }
 export function sentenceFor(q) {
   if (!supportsSentence(q)) throw new Error('Missing personal sentence for '+q.v.word);
-  const ending=q.t==='Conditional'?', si fuera posible.':'.';
+  const ending='.';
   return pronouns[q.s]+' _____ '+complements[q.v.word]+ending;
 }
