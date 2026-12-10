@@ -47,7 +47,8 @@ const byWord=new Map(vocabulary.map(w=>[w.word,w]));
 export const verbs=[...originalVerbs,...addedRegular.map(word=>({word,type:word.slice(-2)})),...addedIrregular.map(v=>({...v,type:'irregular'}))].map(v=>{const w=byWord.get(v.word);return {...v,gloss:w?.en||v.gloss,categories:[...new Set([...(v.categories||[]),...(w?.themes||[])])],priorityRank:w?.priorityRank??null}});
 export function conjugate(v,t,s){
  const override=v.overrides?.[t]; if(override)return override[s];
- const kind=v.word.slice(-2);let stem=v.word.slice(0,-2);
+ // Accented infinitives such as reír still use the regular -ir endings.
+ const kind=v.word.slice(-2).normalize('NFD').replace(/\u0301/g,'');let stem=v.word.slice(0,-2);
  if(t==='Future'||t==='Conditional')return (v.overrides?.future||v.word)+endings[t].all[s];
  if(t==='Preterite'&&s===0&&kind==='ar')stem=stem.replace(/c$/,'qu').replace(/g$/,'gu').replace(/z$/,'c');
  return stem+endings[t][kind][s];
