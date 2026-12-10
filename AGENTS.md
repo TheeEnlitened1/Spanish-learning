@@ -1,0 +1,2 @@
+# Development instructions
+Maintain a mobile-first React application. Preserve trainer settings and behavior unless specifically asked to change them. Separate language data and game logic from presentation. Run npm test and npm run build before merging. Do not add secrets or external paid services. GitHub Pages uses relative asset paths. Future modules should be accessible from the home screen. Review irregular Spanish forms and preserve ñ in accent-insensitive checking.
