@@ -1,0 +1,48 @@
+export const pairs=[
+['ser','estar','Ser identifies or classifies; estar describes states and locations.'],
+['haber','tener','Impersonal haber expresses existence; tener expresses possession.'],
+['saber','conocer','Saber expresses facts or skills; conocer expresses familiarity.'],
+['ir','venir','Ir indicates movement away; venir indicates movement toward the speaker.'],
+['llevar','traer','Llevar takes something away; traer brings it toward the speaker.'],
+['pedir','preguntar','Pedir requests something; preguntar asks a question.'],
+['ver','mirar','Ver means to see; mirar means to direct your gaze.'],
+['oír','escuchar','Oír means to hear; escuchar means to listen deliberately.'],
+['quedar','quedarse','Quedar can describe arrangements or fit; quedarse means to stay.'],
+['encontrar','encontrarse','Encontrar means to find; encontrarse can describe location or state.']
+];
+const rows=[
+[0,0,'Present','Ana ___ médica.','es','Ana is a doctor.','Ser identifies a profession.'],
+[0,1,'Present','Las llaves ___ en la mesa.','están','The keys are on the table.','Estar locates objects.'],
+[0,0,'Imperfect','De niño, yo ___ muy tímido.','era','As a child I was very shy.','Ser describes a characteristic.'],
+[0,1,'Preterite','Yo ___ enfermo durante dos días.','estuve','I was sick for two days.','Estar describes a state.'],
+[0,0,'Future','La reunión ___ en Madrid.','será','The meeting will be in Madrid.','Ser locates events.'],
+[0,1,'Conditional','Sin ayuda, nosotros ___ perdidos.','estaríamos','Without help we would be lost.','Estar describes a state.'],
+[1,0,'Present','___ tres hoteles aquí.','hay','There are three hotels here.','Impersonal haber expresses existence.'],
+[1,1,'Present','Yo ___ dos hermanos.','tengo','I have two brothers.','Tener expresses possession or relationships.'],
+[1,0,'Preterite','Ayer ___ un accidente.','hubo','Yesterday there was an accident.','Impersonal haber expresses occurrence.'],
+[1,1,'Imperfect','Yo ___ cinco años.','tenía','I was five years old.','Tener expresses age.'],
+[1,0,'Future','Mañana ___ una reunión.','habrá','Tomorrow there will be a meeting.','Haber expresses existence.'],
+[1,1,'Conditional','Con más dinero, yo ___ una casa.','tendría','With more money I would have a house.','Tener expresses possession.'],
+[2,0,'Present','Yo ___ nadar.','sé','I know how to swim.','Saber expresses a skill.'],
+[2,1,'Present','Yo ___ bien a Ana.','conozco','I know Ana well.','Conocer expresses familiarity with people.'],
+[2,0,'Imperfect','Yo no ___ la respuesta.','sabía','I did not know the answer.','Saber expresses factual knowledge.'],
+[2,1,'Preterite','Ayer yo ___ a Ana por primera vez.','conocí','Yesterday I met Ana for the first time.','Conocer in the preterite can mean to meet.'],
+[2,0,'Future','Pronto nosotros ___ la verdad.','sabremos','Soon we will know the truth.','Saber expresses factual knowledge.'],
+[2,1,'Conditional','Con más viajes, tú ___ mejor el país.','conocerías','With more trips you would know the country better.','Conocer expresses familiarity.'],
+[3,0,'Present','Desde casa, yo ___ al trabajo.','voy','From home I go to work.','Ir indicates movement away.'],
+[3,1,'Present','Estoy en casa. ¿Tú ___ aquí?','vienes','I am home. Are you coming here?','Venir indicates movement toward the speaker.'],
+[4,0,'Present','Desde aquí, yo ___ los libros a la oficina.','llevo','From here I take the books to the office.','Llevar indicates movement away.'],
+[4,1,'Future','Estoy en casa. ¿Tú me ___ el café aquí?','traerás','I am home. Will you bring me coffee here?','Traer indicates movement toward the speaker.'],
+[5,0,'Present','Yo ___ un café al camarero.','pido','I ask the waiter for a coffee.','Pedir requests an item.'],
+[5,1,'Preterite','Yo ___ dónde estaba el hotel.','pregunté','I asked where the hotel was.','Preguntar introduces a question.'],
+[6,0,'Present','Yo ___ sin gafas.','veo','I can see without glasses.','Ver expresses visual perception.'],
+[6,1,'Present','Tú ___ fijamente la pantalla.','miras','You stare at the screen.','Mirar expresses deliberate looking.'],
+[7,0,'Present','Yo no ___ bien con este oído.','oigo','I cannot hear well with this ear.','Oír expresses auditory perception.'],
+[7,1,'Imperfect','Yo ___ atentamente al profesor.','escuchaba','I listened attentively to the teacher.','Escuchar expresses deliberate listening.'],
+[8,0,'Present','Estos zapatos me ___ bien.','quedan','These shoes fit me well.','Quedar describes fit.'],
+[8,1,'Future','Mañana nosotros ___ en casa.','nos quedaremos','Tomorrow we will stay home.','Quedarse expresses staying.'],
+[9,0,'Preterite','Yo ___ las llaves perdidas.','encontré','I found the lost keys.','Encontrar means to find.'],
+[9,1,'Present','El hotel ___ cerca del aeropuerto.','se encuentra','The hotel is located near the airport.','Encontrarse can describe location.']
+];
+export const questions=rows.map(([pair,side,tense,sentence,answer,translation,reason],id)=>({id,pair,side,tense,sentence,answer,translation,reason}));
+export function makeDeck(selected,tenses){return questions.filter(q=>selected.includes(q.pair)&&tenses.includes(q.tense)).map(q=>({q,r:Math.random()})).sort((a,b)=>a.r-b.r).map(x=>x.q)}
