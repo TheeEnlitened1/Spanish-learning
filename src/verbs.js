@@ -68,3 +68,28 @@ export function conjugate(v,t,s){
 export const normalize=(x,accents)=>{const s=x.trim().toLowerCase().normalize('NFC');return accents?s:s.normalize('NFD').replace(/\u0301/g,'').normalize('NFC')};
 export function pool(settings){return verbs.filter(v=>settings.types.includes(v.type)&&eligible(v,settings.range||'all')&&(settings.category==='all'||v.categories.includes(settings.category))).flatMap(v=>settings.tenses.flatMap(t=>subjects.flatMap((_,s)=>(s===4&&!settings.vosotros||s===6&&!settings.vos)?[]:[{v,t,s,answer:conjugate(v,t,s)}])))}
 export function draw(deck,previous){if(!deck.length)return null;const choices=deck.length>1?deck.filter(q=>q!==previous):deck;return choices[Math.floor(Math.random()*choices.length)]}
+
+/** Tense-specific classification; preserves the legacy global classification for other trainers. */
+export function isIrregularInTense(v,t){
+ const kind=v.word.slice(-2).normalize('NFD').replace(/\u0301/g,'');
+ return subjects.some((_,s)=>conjugate(v,t,s)!==((t==='Future'||t==='Conditional')?v.word+endings[t].all[s]:v.word.slice(0,-2)+endings[t][kind][s]));
+}
+export function vocabularyLevel(v){
+ return v.priorityRank==null||v.priorityRank>200?'advanced':v.priorityRank<=50?'beginner':'intermediate';
+}
+export function practicePool(settings){
+ return verbs.filter(v=>settings.levels.includes(vocabularyLevel(v))).flatMap(v=>settings.tenses.filter(t=>settings.regularity==='both'||(settings.regularity==='irregular')===isIrregularInTense(v,t)).flatMap(t=>subjects.flatMap((_,s)=>(s===4&&!settings.vosotros||s===6&&!settings.vos)?[]:[{v,t,s,answer:conjugate(v,t,s)}])));
+}
+export function balancedDraw(deck,previous,random=Math.random){
+ if(!deck.length)return null;
+ const groups=new Map();
+ for(const q of deck){
+  const level=vocabularyLevel(q.v);
+  if(!groups.has(level))groups.set(level,[]);
+  groups.get(level).push(q);
+ }
+ const pick=a=>a[Math.floor(random()*a.length)];
+ const group=pick([...groups.values()]);
+ const choices=group.length>1?group.filter(q=>q!==previous):group;
+ return pick(choices);
+}
