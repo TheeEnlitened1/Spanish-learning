@@ -1,0 +1,2 @@
+export function matchingRows(cards,matched){const remaining=cards.filter(c=>!matched.includes(c.pair));const words=remaining.filter(c=>c.kind==='word'),meanings=remaining.filter(c=>c.kind==='meaning');return words.map((word,i)=>[word,meanings[i]])}
+export function completedRows(cards,matched){return matched.map(pair=>[cards.find(c=>c.pair===pair&&c.kind==='word'),cards.find(c=>c.pair===pair&&c.kind==='meaning')]).filter(([word,meaning])=>word&&meaning)}
