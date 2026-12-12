@@ -1,3 +1,4 @@
+import {positionWords} from './positions.js';
 import {vocabulary} from './vocabulary.js';
 import {nouns} from './gender.js';
 const definitions={
@@ -99,6 +100,6 @@ const definitions={
 const extraVerbs=[["asistir","attend","Estar presente en un acto o actividad."],["partir","depart / split","Salir de un lugar o dividir algo en partes."],["conducir","drive","Manejar un vehículo o dirigir algo."],["oír","hear","Percibir sonidos con el oído."],["encontrarse","be located / feel / meet","Estar en un lugar o estado, o coincidir con alguien."]].map(([word,en,es])=>({word,en,es,type:'verb',priorityRank:null,themes:['everyday']}));
 // Reuse the existing noun data rather than duplicating spellings or gender.
 const nounWords=nouns.map(n=>({word:n.singular,en:n.gloss,es:definitions[n.singular],type:'noun',priorityRank:null,themes:['everyday'],gender:n.gender,article:n.gender==='m'||n.note?'el':'la'}));
-export const glossary=[...new Map([...vocabulary,...extraVerbs,...nounWords].map(w=>[w.word,w])).values()];
-export const typeNames={verb:'Verbs',noun:'Nouns',adjective:'Adjectives',adverb:'Adverbs',phrase:'Phrases'};
+export const glossary=[...new Map([...vocabulary,...extraVerbs,...nounWords,...positionWords].map(w=>[w.word,w])).values()];
+export const typeNames={verb:'Verbs',noun:'Nouns',adjective:'Adjectives',adverb:'Adverbs',phrase:'Phrases',preposition:'Prepositions of position'};
 export function groupWords(words){const groups=new Map();for(const w of words){const type=w.type||'other';if(!groups.has(type))groups.set(type,[]);groups.get(type).push(w)}return [...groups].map(([type,items])=>({type,words:items.sort((a,b)=>a.word.localeCompare(b.word,'es'))})).sort((a,b)=>(typeNames[a.type]||a.type).localeCompare(typeNames[b.type]||b.type,'en'));}
