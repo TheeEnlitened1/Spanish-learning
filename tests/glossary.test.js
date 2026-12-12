@@ -17,7 +17,7 @@ test('glossary covers all existing curricula with unique words and usable defini
 });
 test('groups by grammatical type and sorts Spanish words alphabetically',()=>{
  const groups=groupWords(glossary);
- assert.deepEqual(groups.map(g=>g.type),['noun','verb']);
+ assert.deepEqual(groups.map(g=>g.type),['noun','preposition','verb']);
  for(const g of groups){assert.ok(g.words.every(w=>w.type===g.type));assert.deepEqual(g.words.map(w=>w.word),g.words.map(w=>w.word).sort((a,b)=>a.localeCompare(b,'es')))}
 });
 test('manual overrides persist and requeue known or learned words',()=>{
