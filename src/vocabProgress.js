@@ -6,3 +6,14 @@ export function perfectRound(completed,errors,total){return total===10&&complete
 
 // A miss rotates the current word; a correct response removes it permanently.
 export function advanceRecall(queue,correct,ok){if(!queue.length)return {queue,correct};const [word,...rest]=queue;return ok?{queue:rest,correct:[...correct,word]}:{queue:[...rest,word],correct};}
+
+export function isAcquired(entry){return entry?.status==='known'||entry?.status==='learned'}
+export function setWordStatus(word,status,storage=globalThis.localStorage){
+ if(status!=='known'&&status!=='unknown')throw new Error('Invalid vocabulary status');
+ const bank=loadBank(storage),old=bank[word.word];
+ bank[word.word]={...word,status,acquiredAt:status==='known'?(isAcquired(old)?old.acquiredAt:new Date().toISOString()):null,updatedAt:new Date().toISOString()};
+ storage.setItem(key,JSON.stringify(bank));
+ return bank;
+}
+export function practiceCandidates(words,bank,includeKnown=false){return words.filter(w=>includeKnown||!isAcquired(bank[w.word]))}
+export function prioritizeUnknown(words,bank){return [...words.filter(w=>!isAcquired(bank[w.word])),...words.filter(w=>isAcquired(bank[w.word]))]}
