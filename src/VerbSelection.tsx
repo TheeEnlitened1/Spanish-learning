@@ -44,6 +44,5 @@ export default function VerbSelection(){
  <section><h3>Correct ({correct.length})</h3>{correct.map(r=><div key={r.id} style={{borderLeft:'3px solid #4ade80',background:'#14532d',color:'#f0fdf4',padding:'8px 12px',marginBottom:6,borderRadius:6}}>✓ {sentence(r)}</div>)}</section>
  <section><h3>Mistakes ({mistakes.length})</h3>{mistakes.map((r,i)=><div key={i} style={{borderLeft:'3px solid #f87171',background:'#7f1d1d',color:'#fef2f2',padding:'8px 12px',marginBottom:6,borderRadius:6}}>✗ {sentence(r)}<div>Selected: {pairs[r.pair][r.chosen]} · Correct: {pairs[r.pair][r.side]}</div><small>{r.reason}</small></div>)}</section>
  </>}
- <details><summary>Verb selection cheat sheet</summary>{pairs.map((p,i)=><p key={i}><b>{p[0]} / {p[1]}</b> — {p[2]}</p>)}</details>
  </>
 }
