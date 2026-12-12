@@ -1626,5 +1626,5 @@ export function loadHistory(){try{return JSON.parse(localStorage.getItem('spanis
 export function record(word,missed){try{const h=loadHistory();h[word]={missed,seen:Date.now()};localStorage.setItem('spanish-vocab-review-v1',JSON.stringify(h))}catch{}}
 export function orderWords(words,priority=true,review=true,history={}){const score=w=>(review&&history[w.word]?.missed?1000:0)+(priority?101-(w.priorityRank??101):0)+Math.random()*25;return words.map(w=>({w,s:score(w)})).sort((a,b)=>b.s-a.s).map(x=>x.w)}
 export function shuffle(items,random=Math.random){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-export function makeCards(words,mode){return shuffle(words.flatMap(w=>[{id:w.word+':word',pair:w.word,kind:'word',text:w.word},{id:w.word+':meaning',pair:w.word,kind:'meaning',text:w.image?'':w[mode],...(w.image?{image:w.image,description:w.description}:{})}]))}
+export function makeCards(words,mode,promptStyle='images'){return shuffle(words.flatMap(w=>[{id:w.word+':word',pair:w.word,kind:'word',text:w.word},{id:w.word+':meaning',pair:w.word,kind:'meaning',text:promptStyle==='images'&&w.image?'':w[mode],...(promptStyle==='images'&&w.image?{image:w.image,description:w.description}:{})}]))}
 export function isMatch(a,b){return !!a&&!!b&&a.id!==b.id&&a.pair===b.pair&&a.kind!==b.kind}
